@@ -26,7 +26,7 @@
     <PackageReference Include="Pds.Core.SecurityAssurance" Version="3.0.0" />
     <PackageReference Include="Pds.Core.Telemetry.ApplicationInsights" Version="3.0.0" />
     <PackageReference Include="Pds.Core.Utils" Version="3.0.1" />
-    <PackageReference Include="Pds.Core.Web" Version="6.0.0" />
+    <PackageReference Include="Pds.Core.Web" Version="6.0.1" />
     <PackageReference Include="Pds.Core.Web.Administration" Version="3.0.0" />
     <PackageReference Include="Pds.Core.Web.Components" Version="6.0.0" />
   </ItemGroup>
