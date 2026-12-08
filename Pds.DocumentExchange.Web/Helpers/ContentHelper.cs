@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.IO;
 using System.Text.RegularExpressions;
+using System.Web;
 
 namespace Pds.DocumentExchange.Web.Helpers
 {
@@ -38,7 +39,7 @@ namespace Pds.DocumentExchange.Web.Helpers
                 ? "document"
                 : "documents";
 
-            return messageFormat
+            return HttpUtility.HtmlEncode(messageFormat)
                 .Replace("{is/are}", isOrAre)
                 .Replace("{this/these}", thisOrThese)
                 .Replace("{count}", count.ToString())
@@ -73,7 +74,8 @@ namespace Pds.DocumentExchange.Web.Helpers
         /// <returns>The HTML string representing the file name, with breaks.</returns>
         public static string InsertBreaksIntoFileName(string fileName)
         {
-            var matches = FileNameBreakPointRegex.Matches(fileName);
+            var encodedFileName = HttpUtility.HtmlEncode(fileName);
+            var matches = FileNameBreakPointRegex.Matches(encodedFileName);
 
             // Using stack because we want to insert the breaks in reverse order
             // from the end of the string, so that the indexes won't change:
@@ -85,10 +87,10 @@ namespace Pds.DocumentExchange.Web.Helpers
 
             while (insertionPoints.TryPop(out int insertionPoint))
             {
-                fileName = fileName.Insert(insertionPoint, "<wbr>");
+                encodedFileName = encodedFileName.Insert(insertionPoint, "<wbr>");
             }
 
-            return fileName;
+            return encodedFileName;
         }
 
         /// <summary>
