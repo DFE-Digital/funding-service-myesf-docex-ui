@@ -62,6 +62,22 @@ namespace Pds.DocumentExchange.Web.Tests.Unit.Helpers
         }
 
         [TestMethod, TestCategory("Unit")]
+        [DataRow("file.csv", "file<wbr>.csv")]
+        [DataRow("file.with.many.dots.doc", "file<wbr>.with<wbr>.many<wbr>.dots<wbr>.doc")]
+        [DataRow("file\\with\\many\\slashes.pdf", "file\\with\\many\\slashes<wbr>.pdf")]
+        [DataRow("file_with_many_underscores.csv", "file<wbr>_with<wbr>_many<wbr>_underscores<wbr>.csv")]
+        [DataRow("<script> document.write(\"Test text\")</script>", "&lt;script&gt; document<wbr>.write(&quot;Test text&quot;)&lt;/script&gt;")]
+        [DataRow("<script> document.getElementById(\"demo\").innerHTML = \"Hello!\"; </script>", "&lt;script&gt; document<wbr>.getElementById(&quot;demo&quot;)<wbr>.innerHTML = &quot;Hello!&quot;; &lt;/script&gt;")]
+        public void InsertBreaksIntoFileName_ReturnsExpectedFileName(string fileName, string expectedFileName)
+        {
+            // Arrange / Act
+            var actualFileName = ContentHelper.InsertBreaksIntoFileName(fileName);
+
+            // Assert
+            actualFileName.Should().Be(expectedFileName);
+        }
+
+        [TestMethod, TestCategory("Unit")]
         [DataRow(null, "")]
         [DataRow(".doc", "(DOC)")]
         [DataRow(".dOC", "(DOC)")]
